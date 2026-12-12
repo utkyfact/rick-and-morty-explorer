@@ -2,12 +2,91 @@
 @tailwind components;
 @tailwind utilities;
 
-.image-full::before {
-    background-color: transparent !important;
+@layer base {
+  body {
+    @apply bg-sky font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-normal;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid #1d1a3d;
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: #f6e75a;
+  }
 }
 
-.image-full:hover::before {
-    transition: .2s;
-    background-color: black !important;
+@layer components {
+  .outlined {
+    @apply rounded-2xl border-2 border-ink bg-coat;
+  }
+
+  .action {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full border-2 border-ink bg-portal px-5 py-2 font-semibold text-ink transition-colors hover:bg-morty disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .field {
+    @apply h-11 rounded-full border-2 border-ink bg-coat px-4 text-ink placeholder:text-ink/70;
+  }
+
+  .placeholder-block {
+    @apply animate-pulse rounded-2xl bg-ink/10;
+  }
 }
 
+/* Yıldızlar metnin arkasına değil, portalın çevresine */
+.stars {
+  mask-image: linear-gradient(to bottom, transparent 48%, black 60%);
+  background-image:
+    radial-gradient(circle, #fff 1px, transparent 1.6px),
+    radial-gradient(circle, #f6e75a 1.2px, transparent 1.8px),
+    radial-gradient(circle, rgb(255 255 255 / 0.6) 1px, transparent 1.5px);
+  background-size: 173px 139px, 311px 257px, 97px 113px;
+  background-position: 20px 30px, 140px 90px, 60px 70px;
+}
+
+@media (min-width: 768px) {
+  .stars {
+    mask-image: linear-gradient(to right, transparent 48%, black 62%);
+  }
+}
+
+.portal-spin {
+  animation: portal-spin 30s linear infinite;
+  transform-origin: 200px 200px;
+}
+
+.portal-opening {
+  border-radius: 52% 48% 46% 54% / 49% 53% 47% 51%;
+}
+
+.portal-arrive {
+  animation: portal-arrive 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+@keyframes portal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes portal-arrive {
+  from {
+    transform: scale(0) rotate(-50deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-spin,
+  .portal-arrive {
+    animation: none;
+  }
+}

@@ -1,4 +1,6 @@
 import { createRoot } from 'react-dom/client'
+import '@fontsource/lilita-one'
+import '@fontsource-variable/figtree'
 import './index.css'
 import App from './App.jsx'
 import { BrowserRouter } from 'react-router'

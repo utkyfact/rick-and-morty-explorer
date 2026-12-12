@@ -1,4 +1,5 @@
 import { Route, Routes } from "react-router"
+import Layout from "./components/Layout"
 import HomePage from "./pages/HomePage"
 import Character from "./pages/Character"
 import Location from "./pages/Location"
@@ -6,13 +7,14 @@ import Episode from "./pages/Episode"
 import CharacterDetail from "./pages/CharacterDetail"
 import LocationDetail from "./pages/LocationDetail"
 import EpisodeDetail from "./pages/EpisodeDetail"
+import NotFound from "./pages/NotFound"
 
 
 function App() {
 
   return (
-    <div className="flex items-center justify-center">
-      <Routes>
+    <Routes>
+      <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
 
         <Route path="/character" element={<Character />} />
@@ -23,8 +25,10 @@ function App() {
 
         <Route path="/episode" element={<Episode />} />
         <Route path="/episode/:id" element={<EpisodeDetail />} />
-      </Routes>
-    </div>
+
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   )
 }
 

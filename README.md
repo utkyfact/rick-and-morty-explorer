@@ -16,7 +16,8 @@ An interactive React application that allows users to explore the multiverse of 
 - Location list and details
 - Responsive design
 - Pagination system
-- Interactive 3D portal effects
+- Random character portal on the home page
+- Browse episodes by season
 
 ## 🚀 Technologies Used
 
